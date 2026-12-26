@@ -740,8 +740,9 @@ public class Document implements DocListener {
     // methods to get the layout of the document.
 
     /**
-     * Adds the current date and time to a Document.
+     * Sets the creation date of a Document.
      *
+     * @param date the creation date
      * @return <CODE>true</CODE> if successful, <CODE>false</CODE> otherwise
      */
     public boolean addCreationDate(PdfDate date) {
@@ -766,8 +767,9 @@ public class Document implements DocListener {
     }
 
     /**
-     * Adds the current date and time to a Document.
+     * Sets the modification date of a Document.
      *
+     * @param date the modification date
      * @return <CODE>true</CODE> if successful, <CODE>false</CODE> otherwise
      */
     public boolean addModificationDate(PdfDate date) {

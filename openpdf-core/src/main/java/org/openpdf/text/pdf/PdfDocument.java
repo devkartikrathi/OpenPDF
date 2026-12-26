@@ -437,8 +437,13 @@ public class PdfDocument extends Document {
                 case Element.CREATOR -> info.addCreator(((Meta) element).getContent());
                 case Element.PRODUCER -> info.addProducer(((Meta) element).getContent());
                 case Element.CREATIONDATE -> {
-                    // you can not set the creation date, only reset it
-                    info.addCreationDate();
+                    String date = ((Meta) element).getContent();
+                    if (PdfDate.decode(date) != null) {
+                        info.addCreationDate(new PdfDate(date));
+                    } else {
+                        // Document.addCreationDate() doesn't pass a PDF date
+                        info.addCreationDate();
+                    }
                 }
                 case Element.MODIFICATIONDATE -> {
                     PdfDate date = new PdfDate(((Meta) element).getContent());
@@ -3384,7 +3389,15 @@ public class PdfDocument extends Document {
          */
 
         void addCreationDate() {
-            PdfString date = new PdfDate();
+            addCreationDate(new PdfDate());
+        }
+
+        /**
+         * Adds the date of creation to the document.
+         *
+         * @param date the date of creation
+         */
+        void addCreationDate(PdfDate date) {
             put(PdfName.CREATIONDATE, date);
         }
 
